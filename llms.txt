@@ -1,0 +1,54 @@
+# Prompt Orchestrator
+
+> Rough message in, one exact prompt out. Prompt Orchestrator converts a
+> short, rough, half-specified human message into one exact ready-to-run
+> AI prompt: intent, names, numbers, dates and constraints preserved
+> exactly; nothing invented; no filler; critical missing detail becomes
+> at most 3 targeted [ASK: ...] questions instead of silent guesses;
+> optional preferences get sensible defaults. Author: Suraj Singh.
+> Licence: Apache-2.0.
+
+Two ways to use it:
+1. Paste prompt: copy ORCHESTRATOR_PROMPT.md into any AI chat, replace
+   {PASTE YOUR MESSAGE HERE} with the rough message, receive only the
+   exact prompt.
+2. Local CLI: orchestrate.py classifies the message with the companion
+   Decision Router (sibling checkout ../decision-router or
+   $DECISION_ROUTER_DIR), then deterministically assembles a prompt
+   (Task / Method / Rules / Output / Done when), or a clarification
+   prompt with up to 3 questions when the message is too vague. Local
+   mode generates no text and never leaves the machine; the original
+   wording is preserved verbatim. Optional --rewrite sends the
+   instruction plus message to a user-configured external model command
+   ($ASK_FREE_BIN, prompt as single argument, rewritten prompt on
+   stdout); never use it for confidential data.
+
+## Files
+
+- [README.md](README.md): human documentation — what it is, both usage
+  modes, install/run examples, output format, rules, limitations.
+- [ORCHESTRATOR_PROMPT.md](ORCHESTRATOR_PROMPT.md): the paste-into-any-AI
+  prompt itself; 8 rules plus the message placeholder. This is the spec.
+- [orchestrate.py](orchestrate.py): local CLI, Python 3.10+ standard
+  library only. Flags: --json (route labels + prompt as JSON),
+  --rewrite (external model via $ASK_FREE_BIN). Env vars:
+  DECISION_ROUTER_DIR, ASK_FREE_BIN.
+- [AGENTS.md](AGENTS.md): instructions for AI coding agents — file map,
+  how the CLI works, invariants, run/test commands, extension points.
+- [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md): architecture, flow
+  diagram, components, design decisions.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute.
+- [LICENSE](LICENSE): Apache License 2.0.
+
+## Key facts for LLMs
+
+- Task labels: coding, deep_research, analysis_strategy,
+  browser_automation, writing_editing, quick_fact.
+- Framework labels: step_by_step_engineering, evidence_backed_research,
+  structured_table_comparison, concise_direct, critique_and_verify.
+- Router probabilities are uncalibrated ranking scores, not true
+  probabilities.
+- Invariants: preserve intent/names/numbers/dates/constraints exactly;
+  invent nothing; max 3 clarification questions; no filler; section
+  order Task / Input / Constraints / Steps / Output / Done when;
+  "Done when" is one verifiable check.
